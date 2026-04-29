@@ -1,370 +1,282 @@
-# VR Object Sorting Research Project — Wiki
- 
+<head></head><h1 style="font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid; caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255);">VR Object Sorting Research Project — Wiki</h1><h2 style="font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid; caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255);">Overview</h2><p style="font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid; caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255);">This project is a Unity-based VR experiment investigating whether visual realism affects object recognition and categorization performance. Participants sort objects into labeled bins in VR. The study compares<span class="Apple-converted-space"> </span><strong>realistic (high-fidelity)</strong>vs<span class="Apple-converted-space"> </span><strong>low-poly</strong><span class="Apple-converted-space"> </span>versions of everyday objects, measuring sorting accuracy and reaction time per object.</p><p style="font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid; caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255);"><strong>Research Hypothesis:</strong><span class="Apple-converted-space"> </span>Visual realism in VR may either improve recognition and categorization speed, or increase cognitive load and hinder performance compared to low-poly models.</p><blockquote style="font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid; caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255);"><p><strong>Study Scope:</strong><span class="Apple-converted-space"> </span>This is a<span class="Apple-converted-space"> </span><strong>pilot study</strong>. Due to timeline constraints (single semester), the sample size is approximately 5–6 participants and results should be treated as preliminary findings. Limitations around model visual similarity and sample size are documented in the thesis writeup.</p></blockquote><p style="font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid; caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255);"><strong>Platform:</strong><span class="Apple-converted-space"> </span>Meta Quest 3<br><strong>Engine:</strong><span class="Apple-converted-space"> </span>Unity 6 (6000.4.0f1)<br><strong>Input System:</strong><span class="Apple-converted-space"> </span>Unity XR Interaction Toolkit + OpenXR</p><hr style="font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><h2 style="font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid; caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255);">Current Project Status (April 2026)</h2><h3 style="font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid; caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255);">What's Working ✅</h3><ul style="font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid; caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255);"><li>App builds and deploys to Meta Quest 3</li><li>Participant ID loads from<span class="Apple-converted-space"> </span><code>participant.txt</code><span class="Apple-converted-space"> </span>file pushed via ADB</li><li>Objects spawn one at a time, can be grabbed and placed in bins</li><li>Correct/incorrect placement detected and logged</li><li>CSV saves to headset storage with timestamp in filename</li><li>Scene transitions: Warm UP → Environment</li><li>ADB workflow for participant sessions established</li></ul><h3 style="font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid; caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255);">Known Limitations ⚠️</h3><ul style="font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid; caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255);"><li>Realistic and low-poly models are visually more similar than intended — addressed as a limitation in the thesis</li><li>No in-app training scene — replaced with verbal instructions before each session</li><li>Occasional object spawning inconsistencies with complex multi-part models — mitigated by reducing object set to stable models</li><li>Small sample size (~5–6 participants) — study framed as pilot</li><li>Participant ID must be pushed via ADB before each session (no in-headset input)</li></ul><hr style="font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><h2 style="font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid; caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255);">Scene Structure</h2><pre style="font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid; caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255);"><code>Warm UP (Scene 0) → Environment (Scene 1)
+</code></pre><h3 style="font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid; caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255);">Warm UP Scene</h3><p style="font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid; caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255);">Uses primitive shapes (sphere, cube) to warm up participants before the main task. No meaningful data is recorded here — this scene exists to familiarise participants with the VR controls.</p><h3 style="font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid; caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255);">Environment Scene</h3><p style="font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid; caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255);">The main experiment scene with realistic and low-poly versions of everyday objects across three categories:</p><ul style="font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid; caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255);"><li><strong>Food</strong><span class="Apple-converted-space"> </span>— apple, banana, orange etc.</li><li><strong>Kitchen</strong><span class="Apple-converted-space"> </span>— plates, mugs, bowls</li><li><strong>Tools</strong><span class="Apple-converted-space"> </span>— wrench, scissors, screwdriver</li></ul><p style="font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid; caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255);">Participants sort each object into the correct category bin. All placements are logged.</p><hr style="font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><h2 style="font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid; caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255);">Scripts Overview</h2><h3 style="font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid; caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255);">TrialTimer.cs</h3><p style="font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid; caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255);">Tracks total session elapsed time. Starts on participant's first grab, stops when all objects are placed.</p>
+Method | Description
+-- | --
+StartTimer() | Starts the clock. Fires only once due to guard.
+StopTimer() | Stops the clock.
+GetStartTime() | Returns start time for elapsed calculations.
+
+<hr style="font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><h2 style="font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid; caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255);">Data Flow</h2><pre style="font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid; caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255);"><code>Scene Loads
+    │
+    ▼
+ObjectSpawner.Start() → instantiates first prefab
+    │
+    ▼
+TrialManager.ObjectSpawned() → stamps spawn time
+    │
+    ▼
+[Participant grabs object] → TrialTimer.StartTimer() (fires once)
+    │
+    ▼
+[Participant places object in bin] → BinDetector.OnTriggerEnter()
+    │
+    ├── TrialManager.ObjectPlaced() → DataLogger.LogPlacement()
+    │       └── if last object → SaveFile() + LoadScene(nextScene)
+    ├── Destroy(object)
+    └── ObjectSpawner.SpawnNext() [after 0.5s delay]
+</code></pre><hr style="font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><h2 style="font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid; caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255);">Project Settings (Required)</h2><p style="font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid; caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255);"><strong>Player Settings:</strong></p><ul style="font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid; caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255);"><li>Scripting Backend: IL2CPP</li><li>Target Architecture: ARM64</li><li>Minimum API Level: Android 10 (API 29)</li><li>Package Name:<span class="Apple-converted-space"> </span><code>com.shaniabrown.ResearchVR</code></li></ul><p style="font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid; caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255);"><strong>XR Settings:</strong></p><ul style="font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid; caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255);"><li>Android tab: OpenXR checked</li><li>Meta Quest Support enabled</li></ul><hr style="font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><h2 style="font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid; caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255);">Development Roadmap</h2><h3 style="font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid; caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255);">Completed ✅</h3><ul style="font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid; caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255);"><li>XR rig, bins, table, floor setup</li><li>TrialTimer, TrialManager, BinDetector, SortableObject, ObjectSpawner, DataLogger</li><li>Participant ID system via ADB</li><li>Timestamped CSV output</li><li>Scene transition Warm UP → Environment</li><li>12 objects (6 realistic, 6 low-poly) across 3 categories</li><li>Full end-to-end test confirmed on Meta Quest 3</li></ul><h3 style="font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid; caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255);">Not Implemented (Future Work)</h3><ul style="font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid; caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255);"><li>In-app training scene (replaced with verbal instructions)</li><li>In-headset participant ID entry</li><li>Post-task questionnaire in-app</li><li>Counterbalanced condition order</li><li>More visually distinct realistic vs low-poly models</li></ul><hr style="font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><h2 style="font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid; caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255);">Resources</h2><ul style="font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid; caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255);"><li><a href="https://docs.unity3d.com/6000.0/Documentation/Manual/">Unity Manual (Unity 6)</a></li><li><a href="https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@3.0/manual/index.html">XR Interaction Toolkit Docs</a></li><li><a href="https://developer.oculus.com/documentation/unity/unity-gs-overview/">Meta Quest Developer Setup</a></li><li><a href="https://developer.android.com/tools/adb">ADB Commands Reference</a></li><li><a href="https://docs.unity3d.com/ScriptReference/Application-persistentDataPath.html">Application.persistentDataPath</a></li></ul><hr style="font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><p style="font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid; caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255);"><em>Last updated: April 2026 — Full end-to-end build confirmed on Meta Quest 3. Pilot study ready for participants.</em></p># VR Object Sorting Research Project — Wiki
+
 ## Overview
- 
+
 This project is a Unity-based VR experiment investigating whether visual realism affects object recognition and categorization performance. Participants sort objects into labeled bins in VR. The study compares **realistic (high-fidelity)** vs **low-poly** versions of everyday objects, measuring sorting accuracy and reaction time per object.
- 
+
 **Research Hypothesis:** Visual realism in VR may either improve recognition and categorization speed, or increase cognitive load and hinder performance compared to low-poly models.
- 
+
+> **Study Scope:** This is a **pilot study**. Due to timeline constraints (single semester), the sample size is approximately 5–6 participants and results should be treated as preliminary findings. Limitations around model visual similarity and sample size are documented in the thesis writeup.
+
 **Platform:** Meta Quest 3  
 **Engine:** Unity 6 (6000.4.0f1)  
 **Input System:** Unity XR Interaction Toolkit + OpenXR  
- 
+
 ---
- ## Scene Structure
- 
-The project uses a **warmup scene** built with primitive shapes (cube, sphere) to validate all logic before duplicating the scene with real 3D assets.
- 
-```
-Warm UP (Scene)
-├── Set Up
-│   ├── Directional Light
-│   ├── XR Origin (XR Rig)
-│   ├── XR Interaction Manager
-│   └── XR Interaction Simulator
-├── Scene
-│   ├── Area 1              ← Bin 1 (has BinDetector)
-│   ├── Area 2              ← Bin 2 (has BinDetector)
-│   ├── table
-│   ├── floor
-│   └── table labels
-├── Text
-│   ├── Cube Label
-│   ├── Cube Label (1)
-│   └── Timer Text          ← Displays session timer
-├── Objects
-│   ├── Cube Prefab         ← Spawned at runtime
-│   └── Sphere Prefab       ← Spawned at runtime
-└── Trial Objects
-    ├── TrialTimer
-    ├── TrialManager
-    ├── ObjectSpawner
-    └── DataLogger
-```
- 
+
+## Current Project Status (April 2026)
+
+### What's Working ✅
+- App builds and deploys to Meta Quest 3
+- Participant ID loads from `participant.txt` file pushed via ADB
+- Objects spawn one at a time, can be grabbed and placed in bins
+- Correct/incorrect placement detected and logged
+- CSV saves to headset storage with timestamp in filename
+- Scene transitions: Warm UP → Environment
+- ADB workflow for participant sessions established
+
+### Known Limitations ⚠️
+- Realistic and low-poly models are visually more similar than intended — addressed as a limitation in the thesis
+- No in-app training scene — replaced with verbal instructions before each session
+- Occasional object spawning inconsistencies with complex multi-part models — mitigated by reducing object set to stable models
+- Small sample size (~5–6 participants) — study framed as pilot
+- Participant ID must be pushed via ADB before each session (no in-headset input)
+
 ---
- 
+
+## Scene Structure
+
+```
+Warm UP (Scene 0) → Environment (Scene 1)
+```
+
+### Warm UP Scene
+Uses primitive shapes (sphere, cube) to warm up participants before the main task. No meaningful data is recorded here — this scene exists to familiarise participants with the VR controls.
+
+### Environment Scene
+The main experiment scene with realistic and low-poly versions of everyday objects across three categories:
+- **Food** — apple, banana, orange etc.
+- **Kitchen** — plates, mugs, bowls
+- **Tools** — wrench, scissors, screwdriver
+
+Participants sort each object into the correct category bin. All placements are logged.
+
+---
+
 ## Scripts Overview
- 
+
 ### TrialTimer.cs
- 
-**Purpose:** Tracks the total session elapsed time. Starts on the participant's first grab and stops when all objects have been placed.
- 
-**Key methods:**
+Tracks total session elapsed time. Starts on participant's first grab, stops when all objects are placed.
+
 | Method | Description |
 |--------|-------------|
-| `StartTimer()` | Starts the clock. Only fires once due to `trialStarted` guard. |
-| `StopTimer()` | Stops the clock and logs total time to Console. |
-| `ResetTimer()` | Resets all state for a new trial. |
-| `GetStartTime()` | Returns the `startTime` float for elapsed calculations in TrialManager. |
- 
-**Important notes:**
-- Uses `Time.time - startTime` rather than a running accumulator — this is reliable as long as the scene is not paused mid-trial.
-- The `timerText` field must have a **TextMeshPro** component assigned in the Inspector with a font asset set, or the display will not update.
-- `StartTimer()` is wired to the `SelectEntered` event on each object's **XR Grab Interactable** component so it fires automatically on first grab.
- 
-```csharp
-// Temporary auto-start for Editor testing only — remove before final build
-void Start() { StartTimer(); }
-```
- 
+| `StartTimer()` | Starts the clock. Fires only once due to guard. |
+| `StopTimer()` | Stops the clock. |
+| `GetStartTime()` | Returns start time for elapsed calculations. |
+
 ---
- 
+
 ### TrialManager.cs
- 
-**Purpose:** The central coordinator. Tracks how many objects have been placed, calculates per-object time, and tells the DataLogger what to record. When all objects are placed it stops the timer and saves the CSV.
- 
-**Key fields (Inspector):**
+Central coordinator. Tracks placements, calculates timing, tells DataLogger what to record.
+
+**Inspector fields:**
 | Field | Description |
 |-------|-------------|
-| `timer` | Reference to the TrialTimer component |
-| `dataLogger` | Reference to the DataLogger component |
-| `participantID` | String identifier for the current participant (e.g. "P01") |
-| `totalObjects` | Must match the number of prefabs in ObjectSpawner's list |
- 
-**Key methods:**
-| Method | Called by | Description |
-|--------|-----------|-------------|
-| `ObjectSpawned(string name)` | ObjectSpawner | Stamps the time a new object appeared |
-| `ObjectPlaced(string obj, string bin, bool correct)` | BinDetector | Calculates object time, logs data, checks if trial is complete |
- 
-**Note:** `TrialManager` and `TrialTimer` are on **separate GameObjects** in the hierarchy, so the `timer` field must be manually dragged into the Inspector slot — `GetComponent<TrialTimer>()` will fail if they are not on the same GameObject.
- 
+| `timer` | Reference to TrialTimer |
+| `dataLogger` | Reference to DataLogger |
+| `participantID` | Overwritten at runtime from participant.txt |
+| `totalObjects` | Must match number of prefabs in ObjectSpawner |
+| `nextScene` | Scene to load when trial completes (leave blank for last scene) |
+| `sceneLabel` | Label written to CSV — set to `"Warmup"` or `"Environment"` |
+
+**Duplicate placement prevention:** Uses `lastPlacedObject` string to prevent multi-collider objects from triggering multiple placements for the same object.
+
 ---
- 
+
 ### BinDetector.cs
- 
-**Purpose:** Sits on each bin (Area 1, Area 2). Detects when a `SortableObject` enters the trigger collider, determines if placement was correct, reports to TrialManager, destroys the object, and triggers the next spawn.
- 
-**Setup requirements:**
-- The bin GameObject must have a **Collider** with **Is Trigger** checked
-- `binName` must exactly match the `correctBinName` on the corresponding SortableObject (case-sensitive, no extra spaces)
-- `trialManager` and `spawner` slots must be filled in the Inspector
- 
-**Correctness logic:**
-```csharp
-bool correct = (sortable.correctBinName == binName);
-```
- 
-**Temporary keyboard test** (remove before final build):
-```csharp
-// Press T in Play mode to simulate a placement without grabbing
-if (Keyboard.current.tKey.wasPressedThisFrame)
-    trialManager.ObjectPlaced("TestObject", binName, true);
-```
- 
-> ⚠️ Requires `using UnityEngine.InputSystem;` — the project uses the **New Input System**, not `UnityEngine.Input`.
- 
+Sits on each bin. Detects SortableObject trigger entry, checks correctness, reports to TrialManager, destroys object, spawns next.
+
+**Setup:**
+- Bin must have a Collider with **Is Trigger** checked
+- `binName` must exactly match `correctBinName` on SortableObject (case-sensitive)
+- Uses coroutine delay (0.5s) before spawning next object to prevent collision issues
+- Only **one bin** needs the `spawner` reference — or all bins can have it with the duplicate prevention in TrialManager
+
 ---
- 
+
 ### SortableObject.cs
- 
-**Purpose:** A data component attached to every grabbable object. Holds all the metadata the logging system needs. No logic — just fields read by BinDetector and ObjectSpawner.
- 
-**Fields:**
-| Field | Example value | Description |
-|-------|---------------|-------------|
-| `objectName` | `"Apple"` | Display name logged to CSV |
-| `correctBinName` | `"Area1"` | Must exactly match a BinDetector's `binName` |
-| `realism` | `"Realistic"` / `"LowPoly"` / `"Warmup"` | Condition label for data analysis |
- 
-**Tag requirement:** Every object with this component must have its Unity Tag set to `SortableObject`. Create this tag via the Tag dropdown → Add Tag if it doesn't exist.
- 
+Data component on every grabbable object. No logic — just fields read by BinDetector.
+
+| Field | Example | Description |
+|-------|---------|-------------|
+| `objectName` | `"Apple"` | Logged to CSV |
+| `correctBinName` | `"FoodBin"` | Must match bin's `binName` exactly |
+| `realism` | `"Realistic"` / `"LowPoly"` | Condition label |
+
+**Tag requirement:** Every object must have Unity Tag set to `SortableObject`.
+
 ---
- 
+
 ### ObjectSpawner.cs
- 
-**Purpose:** Manages the ordered queue of objects. Instantiates one prefab at a time at a designated spawn point. Called by BinDetector after each successful placement.
- 
-**Setup requirements:**
-- Attach to the **Trial Objects** GameObject
-- Create an empty GameObject called **SpawnPoint** and position it above the table. Drag it into the `spawnPoint` slot.
-- Populate the `objectPrefabs` list in the Inspector with prefabs in the desired trial order
-- Object prefabs must **not** exist in the scene at start — they live only in the Project as prefabs and are instantiated at runtime
- 
-**Flow:**
-1. Scene loads → `Start()` calls `SpawnNext()`
-2. First prefab instantiates at spawn point
-3. `TrialManager.ObjectSpawned()` is called with the object's name
-4. Participant places object in bin → BinDetector destroys it and calls `SpawnNext()`
-5. Repeat until `currentIndex >= objectPrefabs.Count`
- 
+Manages ordered queue of objects. Instantiates one prefab at a time at the spawn point.
+
+**Setup:**
+- SpawnPoint must be positioned above table, away from all bin trigger zones
+- All object prefabs must be in the Project as prefabs (not placed in scene)
+- Populate `objectPrefabs` list in Inspector in desired trial order
+
 ---
- 
+
 ### DataLogger.cs
- 
-**Purpose:** Writes a CSV file to disk with one row per object placement. The file persists on the device after the session ends.
- 
+Writes CSV to device storage. One row per placement.
+
 **CSV structure:**
 ```
 ParticipantID,ObjectName,BinPlaced,Correct,ObjectTime,SessionTime,Realism
-P01,Cube,Area1,True,2.34,2.34,Warmup
-P01,Sphere,Area2,True,4.11,6.45,Warmup
+P01,Real Plate,FoodBin,TRUE,3.21,3.21,Environment
+P01,Lowpoly Apple,FoodBin,TRUE,5.44,8.65,Environment
 ```
- 
-**File location:**
-- **Quest device:** `/sdcard/Android/data/com.[company].[appname]/files/trial_data.csv`
-- **Unity Editor (Mac):** `/Users/[username]/Library/Application Support/[company]/[appname]/trial_data.csv`
-- The exact path is printed to Console when the scene starts: `DataLogger initialized. Saving to: ...`
- 
-**Retrieving data from the Quest:**
-```bash
-adb pull /sdcard/Android/data/com.yourcompany.appname/files/trial_data.csv ~/Desktop/
+
+**File location on Quest:**
 ```
- 
-**Notes:**
-- `SaveFile()` is called automatically via `OnApplicationQuit()` as a safety net
-- It is also called explicitly by `TrialManager` when the last object is placed
-- Data is held in a `StringBuilder` during the session and written all at once at save time
- 
+/sdcard/Android/data/com.shaniabrown.ResearchVR/files/trial_data_[timestamp].csv
+```
+
+Files are timestamped so each session creates a new file — no overwriting.
+
 ---
- 
-## Data Flow Diagram
- 
+
+## Participant Session Workflow
+
+### Before each session:
+```bash
+# 1. Update participant ID
+echo -n "P01" > "/Users/shaniabrown/Desktop/HP/Research Project/participant.txt"
+
+# 2. Push to headset
+adb push "/Users/shaniabrown/Desktop/HP/Research Project/participant.txt" /sdcard/Android/data/com.shaniabrown.ResearchVR/files/participant.txt
+
+# 3. Launch app on headset (Unknown Sources → ResearchVR)
+```
+
+### Verbal instructions to give participant:
+> "You'll see objects appear on the table in front of you one at a time. Use the trigger button to grab each object and place it in the bin you think it belongs in — Food, Kitchen, or Tools. You can reach out to grab objects or use the ray pointer from a distance. There's no time limit, just sort as naturally as you can."
+
+### After each session:
+```bash
+# Pull all data files
+adb pull /sdcard/Android/data/com.shaniabrown.ResearchVR/files/ "/Users/shaniabrown/Desktop/HP/Research Project/Data"
+```
+
+### Participant ID naming convention:
+- `P01`, `P02`, `P03` etc. for real participants
+- `TEST` or `DEMO` for test runs
+
+---
+
+## Build & Deploy
+
+### Build steps:
+1. Connect Quest via USB
+2. File → Build Settings → confirm Warm UP is Scene 0, Environment is Scene 1
+3. **Build and Run** → save APK to Desktop (NOT inside project folder)
+4. App installs and launches automatically
+
+### Common errors:
+| Error | Fix |
+|-------|-----|
+| 999+ compiler errors | Close Unity → delete `Library/Bee` and `Library/il2cpp_cache` → reopen |
+| Duplicate symbol errors | Check for duplicate .cs files: `grep -rl "class ObjectSpawner" Assets/` |
+| App shows only skybox | Check XR Origin Tracking Origin Mode → set to Floor |
+| Objects fall through table | Check table has Box Collider with Is Trigger unchecked |
+| Participant ID shows DEFAULT | Push participant.txt BEFORE launching app, not after |
+| iCloud sync issues | Right click project folder in Finder → Keep Downloaded |
+
+---
+
+## Data Flow
+
 ```
 Scene Loads
     │
     ▼
-ObjectSpawner.Start()
-    │ Instantiates first object prefab
-    ▼
-TrialManager.ObjectSpawned(name)
-    │ Stamps objectSpawnTime
-    ▼
-[Participant grabs object]
-    │ XR Grab Interactable → SelectEntered event
-    ▼
-TrialTimer.StartTimer()          ← only fires once (guarded)
+ObjectSpawner.Start() → instantiates first prefab
     │
     ▼
-[Participant places object in bin]
-    │ OnTriggerEnter fires on BinDetector
+TrialManager.ObjectSpawned() → stamps spawn time
+    │
     ▼
-BinDetector checks correctBinName == binName
+[Participant grabs object] → TrialTimer.StartTimer() (fires once)
     │
-    ├── Calls TrialManager.ObjectPlaced(name, bin, correct)
-    │       │ Calculates objectTime and sessionTime
-    │       │ Calls DataLogger.LogPlacement(...)
-    │       └── If last object → StopTimer() + SaveFile()
+    ▼
+[Participant places object in bin] → BinDetector.OnTriggerEnter()
     │
+    ├── TrialManager.ObjectPlaced() → DataLogger.LogPlacement()
+    │       └── if last object → SaveFile() + LoadScene(nextScene)
     ├── Destroy(object)
-    │
-    └── ObjectSpawner.SpawnNext()
-            │ Instantiates next prefab
-            └── Loops back to TrialManager.ObjectSpawned()
+    └── ObjectSpawner.SpawnNext() [after 0.5s delay]
 ```
- 
+
 ---
- 
-## Scene Hierarchy
- 
-### Setting up a new bin
- 
-1. Create or select a GameObject to act as a bin
-2. Add a **Box Collider** → check **Is Trigger**
-3. Add Component → **BinDetector**
-4. Set `binName` (e.g. `Area1`) — no spaces, exact case
-5. Drag **TrialManager** into the `trialManager` slot
-6. Drag the **Trial Objects** GameObject into the `spawner` slot
- 
-### Setting up a new sortable object prefab
- 
-1. Create the GameObject in the scene with a mesh and collider
-2. Add Component → **SortableObject** — fill in all three fields
-3. Add Component → **XR Grab Interactable**
-4. On XR Grab Interactable, scroll to **Events → SelectEntered** → `+` → drag TrialTimer → select `StartTimer()`
-5. Set the **Tag** to `SortableObject` (create it first if needed)
-6. Drag the GameObject from Hierarchy into the **Project window** to create a prefab
-7. Delete the original from the scene — it will be spawned at runtime
- 
+
+## Project Settings (Required)
+
+**Player Settings:**
+- Scripting Backend: IL2CPP
+- Target Architecture: ARM64
+- Minimum API Level: Android 10 (API 29)
+- Package Name: `com.shaniabrown.ResearchVR`
+
+**XR Settings:**
+- Android tab: OpenXR checked
+- Meta Quest Support enabled
+
 ---
- 
-## How to Run a Session
- 
-1. Open Unity → open the **Warm UP** scene (or the duplicate with real assets)
-2. Set the **Participant ID** on the TrialManager component in the Inspector (e.g. `P02`)
-3. Connect the Quest via USB
-4. File → Build Settings → **Build and Run**
-5. Put the headset on the participant
-6. Participant grabs and sorts objects — data logs automatically
-7. When all objects are placed, the session ends and `trial_data.csv` is saved
-8. Retrieve the CSV via ADB (see DataLogger section above)
- 
-> **Participant ID workflow** is currently set manually in the Inspector before each build/session. A future update will add an in-headset input panel so the researcher can enter the ID without a rebuild.
- 
----
- 
-## Data Output
- 
-Each session produces a single CSV file. Example output:
- 
-```csv
-ParticipantID,ObjectName,BinPlaced,Correct,ObjectTime,SessionTime,Realism
-P01,Cube,Area1,True,3.21,3.21,Warmup
-P01,Sphere,Area2,False,5.44,8.65,Warmup
-```
- 
-**Column definitions:**
-| Column | Type | Description |
-|--------|------|-------------|
-| `ParticipantID` | String | Set in TrialManager Inspector before session |
-| `ObjectName` | String | From SortableObject.objectName |
-| `BinPlaced` | String | Which bin the object was dropped in |
-| `Correct` | Bool | Whether BinPlaced matched correctBinName |
-| `ObjectTime` | Float (2dp) | Seconds from object spawn to placement |
-| `SessionTime` | Float (2dp) | Seconds from first grab to this placement |
-| `Realism` | String | `Realistic`, `LowPoly`, or `Warmup` |
- 
----
- 
-## Build & Deploy to Quest
- 
-**Required Player Settings (Edit → Project Settings → Player):**
-- Scripting Backend: **IL2CPP**
-- Target Architecture: **ARM64** (only)
-- Minimum API Level: **Android 10 (API 29)**
-- Api Compatibility Level: **.NET Standard 2.1**
- 
-**Required XR Settings (Edit → Project Settings → XR Plug-in Management):**
-- Android tab (robot icon): **OpenXR** checked
-- Features: **Meta Quest Support** enabled
- 
-**Common build errors:**
-| Error | Fix |
-|-------|-----|
-| `An item with the same key has already been added: mscorlib` | Delete `Library/`, `Temp/`, `obj/` folders. Ensure project path has no spaces. |
-| `Select at least one supported Android CPU architecture` | Set Scripting Backend to IL2CPP first, then ARM64 becomes selectable. |
-| `Failed to connect` in Console | Use Android Logcat package (Window → Analysis → Android Logcat) for more reliable device logging. |
- 
-> **Project path note:** Keep the project folder path free of spaces. Current path `/Desktop/HP/Research Project/` can cause IL2CPP failures. Recommended: `/Users/[name]/Documents/ResearchProject/`
- 
----
- 
+
 ## Development Roadmap
- 
-### Warmup Scene (In Progress)
-- [x] Scene setup with XR rig, bins, table, floor
-- [x] TrialTimer — session-level timing
-- [x] TrialManager — placement tracking and coordination
-- [x] BinDetector — trigger detection and correctness check
-- [x] SortableObject — metadata component
-- [x] ObjectSpawner — one object at a time queue
-- [x] DataLogger — CSV output
-- [ ] Fix objects falling through table (floor/table collider sizing)
-- [ ] Participant ID input panel (in-headset, no rebuild required)
-- [ ] Full on-device test with Quest 3
- 
-### Main Study Scene (Planned)
-- [ ] Duplicate Warmup scene
-- [ ] Replace primitive prefabs with realistic 3D object prefabs
-- [ ] Duplicate again for low-poly condition
-- [ ] Counterbalance condition order per participant
-- [ ] Post-task questionnaire scene (cognitive load, presence/immersion ratings)
- 
-### Data & Analysis (Planned)
-- [ ] Multi-session CSV naming (include participantID + timestamp in filename)
-- [ ] Summary statistics export
-- [ ] IRB compliance review of data handling
- 
+
+### Completed ✅
+- XR rig, bins, table, floor setup
+- TrialTimer, TrialManager, BinDetector, SortableObject, ObjectSpawner, DataLogger
+- Participant ID system via ADB
+- Timestamped CSV output
+- Scene transition Warm UP → Environment
+- 12 objects (6 realistic, 6 low-poly) across 3 categories
+- Full end-to-end test confirmed on Meta Quest 3
+
+### Not Implemented (Future Work)
+- In-app training scene (replaced with verbal instructions)
+- In-headset participant ID entry
+- Post-task questionnaire in-app
+- Counterbalanced condition order
+- More visually distinct realistic vs low-poly models
+
 ---
- 
-## Unity Resources
- 
-### Core Unity Docs
-- [Unity Manual (Unity 6)](https://docs.unity3d.com/6000.0/Documentation/Manual/)
-- [MonoBehaviour lifecycle (Awake, Start, Update order)](https://docs.unity3d.com/6000.0/Documentation/Manual/ExecutionOrder.html)
-- [Physics — Colliders and Triggers](https://docs.unity3d.com/6000.0/Documentation/Manual/CollidersOverview.html)
-- [Tags and Layers](https://docs.unity3d.com/6000.0/Documentation/Manual/Tags.html)
-- [Prefabs](https://docs.unity3d.com/6000.0/Documentation/Manual/Prefabs.html)
-- [Time.time vs Time.deltaTime](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Time-time.html)
- 
-### XR Interaction Toolkit
-- [XR Interaction Toolkit Manual](https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@3.0/manual/index.html)
-- [XR Grab Interactable](https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@3.0/manual/xr-grab-interactable.html)
-- [XR Interaction Simulator](https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@3.0/manual/xr-device-simulator-overview.html)
-- [SelectEntered event (grab detection)](https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@3.0/api/UnityEngine.XR.Interaction.Toolkit.Interactables.XRBaseInteractable.html)
- 
-### New Input System
-- [Input System Package docs](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.7/manual/index.html)
-- [Keyboard input in New Input System](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.7/manual/Keyboard.html)
-- [Migration from old Input Manager](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.7/manual/Migration.html)
- 
-### TextMeshPro
-- [TextMeshPro Getting Started](https://docs.unity3d.com/Packages/com.unity.textmeshpro@3.0/manual/index.html)
-- [Import TMP Essential Resources](https://docs.unity3d.com/Packages/com.unity.textmeshpro@3.0/manual/FontAssetsCreator.html)
-- [World-space text in VR](https://docs.unity3d.com/Packages/com.unity.textmeshpro@3.0/manual/TMPro_Component_Text.html)
- 
-### Android / Quest Build
-- [Building for Android](https://docs.unity3d.com/6000.0/Documentation/Manual/android-building-your-app.html)
-- [Meta Quest developer setup](https://developer.oculus.com/documentation/unity/unity-gs-overview/)
-- [Android Logcat package](https://docs.unity3d.com/Packages/com.unity.mobile.android-logcat@1.4/manual/index.html)
-- [ADB commands reference](https://developer.android.com/tools/adb)
- 
-### File I/O & Data
-- [Application.persistentDataPath](https://docs.unity3d.com/ScriptReference/Application-persistentDataPath.html)
-- [System.IO.File.WriteAllText](https://learn.microsoft.com/en-us/dotnet/api/system.io.file.writealltext)
-- [StringBuilder for CSV](https://learn.microsoft.com/en-us/dotnet/api/system.text.stringbuilder)
- 
+
+## Resources
+
+- [[Unity Manual (Unity 6)](https://docs.unity3d.com/6000.0/Documentation/Manual/)](https://docs.unity3d.com/6000.0/Documentation/Manual/)
+- [[XR Interaction Toolkit Docs](https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@3.0/manual/index.html)](https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@3.0/manual/index.html)
+- [[Meta Quest Developer Setup](https://developer.oculus.com/documentation/unity/unity-gs-overview/)](https://developer.oculus.com/documentation/unity/unity-gs-overview/)
+- [[ADB Commands Reference](https://developer.android.com/tools/adb)](https://developer.android.com/tools/adb)
+- [[Application.persistentDataPath](https://docs.unity3d.com/ScriptReference/Application-persistentDataPath.html)](https://docs.unity3d.com/ScriptReference/Application-persistentDataPath.html)
+
 ---
- 
-*Last updated: April 2026 — Warmup scene core loop complete and verified in Editor.*
+
+*Last updated: April 2026 — Full end-to-end build confirmed on Meta Quest 3. Pilot study ready for participants.*
